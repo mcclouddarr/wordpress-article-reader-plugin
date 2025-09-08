@@ -1,0 +1,525 @@
+/* Nigerian Article Reader Styles - Fixed Layout */
+.nar-container {
+    margin: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Main button row - side by side layout */
+.nar-button-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* All buttons same flex properties */
+.nar-listen-btn, 
+.nar-summary-btn,
+.nar-translate-wrapper {
+    flex: 1;
+}
+
+.nar-listen-btn, 
+.nar-summary-btn,
+.nar-translate-btn {
+    background: linear-gradient(135deg, #4285f4, #34a853);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+    width: 100%;
+    min-height: 48px;
+}
+
+.nar-listen-btn:hover, 
+.nar-summary-btn:hover,
+.nar-translate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+}
+
+/* Summary button specific color */
+.nar-summary-btn {
+    background: linear-gradient(135deg, #9c27b0, #e91e63);
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+}
+
+.nar-summary-btn:hover {
+    box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+}
+
+/* Translation button specific styles */
+.nar-translate-wrapper {
+    position: relative;
+}
+
+.nar-translate-btn {
+    background: linear-gradient(135deg, #ff6b35, #f7931e) !important;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3) !important;
+}
+
+.nar-translate-btn:hover {
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4) !important;
+}
+
+.nar-dropdown-arrow {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.nar-translate-btn.active .nar-dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.nar-translate-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.nar-translate-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    display: block;
+}
+
+.nar-translate-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nar-translate-option:hover {
+    background: #f3f4f6;
+    color: #ff6b35;
+}
+
+.nar-translate-option:first-child {
+    border-radius: 12px 12px 0 0;
+}
+
+.nar-translate-option:last-child {
+    border-radius: 0 0 12px 12px;
+}
+
+.nar-flag {
+    font-size: 16px;
+}
+
+/* Translation status bar */
+.nar-translation-status {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.nar-translation-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.nar-current-lang {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nar-current-lang::before {
+    content: "🌍";
+    font-size: 16px;
+}
+
+.nar-reset-translation {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.3s ease;
+}
+
+.nar-reset-translation:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Translation overlay */
+.nar-translation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nar-translation-loading {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.nar-translation-loading p {
+    margin: 15px 0 0 0;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Player section */
+.nar-player {
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nar-player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nar-player-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.nar-language-section p {
+    margin: 10px 0 5px 0;
+    font-weight: 600;
+}
+
+.nar-language-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.nar-lang-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.nar-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.nar-lang-btn.active {
+    background: #4285f4;
+    border-color: #4285f4;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.4);
+}
+
+.nar-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.nar-play-btn, .nar-stop-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    flex: 1;
+    justify-content: center;
+}
+
+.nar-play-btn {
+    background: #10b981;
+    color: white;
+}
+
+.nar-stop-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.nar-play-btn:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+.nar-stop-btn:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+.nar-progress {
+    background: rgba(255, 255, 255, 0.1);
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.nar-progress-bar {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nar-status {
+    font-size: 14px;
+    color: #a0aec0;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Modal Styles */
+.nar-modal {
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.nar-modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(-50px) scale(0.95); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.nar-modal-header {
+    background: linear-gradient(135deg, #9c27b0, #e91e63);
+    color: white;
+    padding: 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nar-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.nar-modal-close {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.8;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.nar-modal-close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nar-modal-body {
+    padding: 20px;
+}
+
+.nar-loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.nar-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #9c27b0;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.nar-sentiment {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.nar-sentiment.positive {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.nar-sentiment.negative {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.nar-sentiment.neutral {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.nar-summary-text {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #374151;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 12px;
+    border-left: 4px solid #9c27b0;
+}
+
+.nar-summary-footer {
+    margin-top: 15px;
+    text-align: center;
+    color: #6b7280;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nar-button-row {
+        gap: 6px;
+    }
+    
+    .nar-listen-btn, 
+    .nar-summary-btn,
+    .nar-translate-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+    
+    .nar-btn-icon,
+    .nar-summary-icon,
+    .nar-translate-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .nar-button-row {
+        gap: 4px;
+    }
+    
+    .nar-listen-btn, 
+    .nar-summary-btn,
+    .nar-translate-btn {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .nar-modal-content {
+        background: #1f2937;
+        color: white;
+    }
+    
+    .nar-summary-text {
+        background: #374151;
+        color: #f9fafb;
+    }
+}
